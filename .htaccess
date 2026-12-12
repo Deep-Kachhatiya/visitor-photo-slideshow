@@ -1,0 +1,15 @@
+# Apache (XAMPP) rules for the whole project
+Options -Indexes
+
+# Never serve private files
+<FilesMatch "^(\.env|\.env\..*|\.gitignore|.*\.sql|.*\.md)$">
+    Require all denied
+</FilesMatch>
+# (the example file is harmless but still not needed on the web)
+
+# Allow bigger uploads (10 x 5 MB + form data). Works when PHP runs as an Apache module (XAMPP default).
+<IfModule mod_php.c>
+    php_value upload_max_filesize 6M
+    php_value post_max_size 64M
+    php_value max_file_uploads 20
+</IfModule>
